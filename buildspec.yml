@@ -1,0 +1,18 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo Installing Maven...
+      - mvn -version
+
+  build:
+    commands:
+      - echo Running Unit Tests...
+      - mvn clean test
+
+reports:
+  junit-report:
+    files:
+      - '**/surefire-reports/*.xml'
+    file-format: JUNITXML
